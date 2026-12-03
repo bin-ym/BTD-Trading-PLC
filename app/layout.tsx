@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import {
@@ -20,11 +20,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-const googleVerification =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
-const bingVerification =
-  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || undefined;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -131,12 +126,6 @@ export const metadata: Metadata = {
       { url: "/images/logo.png" },
     ],
   },
-  ...((googleVerification || bingVerification) && {
-    verification: {
-      ...(googleVerification ? { google: googleVerification } : {}),
-      ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
-    },
-  }),
 };
 
 export default function RootLayout({
@@ -159,6 +148,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-background text-foreground min-h-screen overflow-x-hidden antialiased">
+        <GoogleTagManager />
         <LanguageProvider>
           <ThemeProvider>
             <div className="ethiopian-stripe-top" />
@@ -166,7 +156,6 @@ export default function RootLayout({
             <div className="ethiopian-stripe-bottom" />
           </ThemeProvider>
         </LanguageProvider>
-        <GoogleAnalytics />
       </body>
     </html>
   );

@@ -60,11 +60,13 @@ Search engines can now clearly associate the site with:
 ### Crawling & analytics
 
 - Fixed `app/robots.ts` to import `SITE_URL` instead of duplicating the domain.
-- Added `components/analytics/GoogleAnalytics.tsx`, which loads GA4 only when
-  `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set and valid.
-- Added optional Bing Webmaster verification via
-  `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
-- Documented all verification/analytics env vars in `.env.example`.
+- Added `components/analytics/GoogleTagManager.tsx`, which loads the
+  `GTM-NJZJ38QV` container with its `noscript` fallback.
+- Moved Bing Webmaster verification to `public/BingSiteAuth.xml`, served at
+  `/BingSiteAuth.xml`.
+- Google Search Console ownership is already verified, so no meta verification
+  tag is required.
+- Documented the GTM override in `.env.example`.
 
 ---
 
@@ -86,9 +88,9 @@ Search engines can now clearly associate the site with:
 | JSON-LD `WebSite` | ✅ Homepage |
 | JSON-LD `Service` | ✅ Each service detail page |
 | JSON-LD `BreadcrumbList` | ✅ About, Services, Gallery, Contact, legal, service pages |
-| Google Search Console verification | ✅ Optional env var |
-| Bing verification | ✅ Optional env var |
-| GA4 | ✅ Optional env var |
+| Google Search Console | ✅ Ownership already verified |
+| Bing Webmaster verification | ✅ `public/BingSiteAuth.xml` |
+| Google Tag Manager | ✅ `GTM-NJZJ38QV` |
 
 ### Pages covered by metadata
 
@@ -106,38 +108,39 @@ Search engines can now clearly associate the site with:
 
 ---
 
-## 4. Required Setup (Environment Variables)
+## 4. Verification & Analytics Setup
 
-Add these to `.env.local` (and to the production host):
+### Google Search Console
+
+The domain is already verified as an owner, so no meta verification tag is
+needed. Confirm that `https://www.btdtradingplc.com/sitemap.xml` is submitted.
+
+### Bing Webmaster Tools
+
+Verification is file-based:
+
+- `public/BingSiteAuth.xml` is served at
+  `https://www.btdtradingplc.com/BingSiteAuth.xml`.
+- Keep this file in `public/` so Bing can re-check ownership.
+
+### Google Tag Manager
+
+The site loads container `GTM-NJZJ38QV` from
+`components/analytics/GoogleTagManager.tsx`.
+
+To use a different container, set:
 
 ```bash
-# Google Search Console — meta verification string
-NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
-
-# Bing Webmaster Tools — verification code
-NEXT_PUBLIC_BING_SITE_VERIFICATION=
-
-# Google Analytics 4
-NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXXX
 ```
 
-Steps:
+Configure GA4 and other tags inside the GTM container. Do not also add a
+separate GA4 tag on the site, or page views may be counted twice.
 
-1. **Google Search Console**
-   - Add `https://www.btdtradingplc.com` as a property.
-   - Copy the HTML meta verification value into
-     `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
-   - Submit `https://www.btdtradingplc.com/sitemap.xml`.
-2. **Google Analytics 4**
-   - Create a GA4 property and copy the `G-` measurement ID into
-     `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
-   - Confirm real-time traffic after deploying.
-3. **Bing Webmaster Tools** (optional)
-   - Add the site and copy the verification code into
-     `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
-4. **Google Business Profile**
-   - Claim or confirm the BTD Trading PLC listing and keep the name, address,
-     phone, hours, and service categories consistent with the website.
+### Google Business Profile
+
+Claim or confirm the BTD Trading PLC listing and keep the name, address,
+phone, hours, and service categories consistent with the website.
 
 ---
 
@@ -151,10 +154,11 @@ pnpm exec tsc --noEmit
 pnpm lint
 pnpm build
 
-# Confirm robots and sitemap output
+# Confirm robots, sitemap, manifest, and Bing verification
 # https://www.btdtradingplc.com/robots.txt
 # https://www.btdtradingplc.com/sitemap.xml
 # https://www.btdtradingplc.com/manifest.webmanifest
+# https://www.btdtradingplc.com/BingSiteAuth.xml
 ```
 
 External validators:
