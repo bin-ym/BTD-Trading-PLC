@@ -5,7 +5,8 @@ import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const MAP_URL = "https://www.google.com/maps?q=9.016333,38.805167";
+const MAP_COORDINATES = "9.0148611,38.8074722";
+const MAP_URL = `https://www.google.com/maps?q=${MAP_COORDINATES}`;
 
 const phoneNumbers = [
   "+251 928-57-12-96",

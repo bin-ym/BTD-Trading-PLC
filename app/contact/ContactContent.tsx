@@ -7,6 +7,10 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import ContactForm from "./ContactForm";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+const MAP_COORDINATES = "9.0148611,38.8074722";
+const MAP_URL = `https://www.google.com/maps?q=${MAP_COORDINATES}`;
+const MAP_EMBED_URL = `https://www.google.com/maps?q=${MAP_COORDINATES}&z=18&output=embed`;
+
 export function ContactContent() {
   const { t } = useLanguage();
 
@@ -154,16 +158,28 @@ export function ContactContent() {
 
             <div className="overflow-hidden rounded-xl sm:rounded-2xl border shadow-sm">
               <iframe
-                src="https://www.google.com/maps?q=9.016333,38.805167&t=k&z=18&output=embed"
+                src={MAP_EMBED_URL}
                 width="100%"
                 height="350"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
-                title="BTD Trading PLC - Satellite View"
+                title="BTD Trading PLC location on Google Maps"
                 className="h-[250px] sm:h-[350px] md:h-[450px]"
               />
+            </div>
+
+            <div className="mt-4 text-center">
+              <a
+                href={MAP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                Open in Google Maps
+              </a>
             </div>
           </motion.div>
         </Container>
