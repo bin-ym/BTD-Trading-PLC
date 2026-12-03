@@ -9,6 +9,7 @@ export const BUSINESS_INFO = {
   alternateName: SITE_ALTERNATE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo.png`,
+  slogan: "Professional Cleaning & Facility Support Services",
   email: "info@btdtradingplc.com",
   telephone: [
     "+251 928-57-12-96",
@@ -18,6 +19,8 @@ export const BUSINESS_INFO = {
   address: {
     streetAddress: "Megenagna, Amecha",
     addressLocality: "Addis Ababa",
+    addressRegion: "Addis Ababa",
+    postalCode: "1000",
     addressCountry: "ET",
   },
 } as const;
@@ -108,6 +111,9 @@ export function buildWebSiteSchema() {
     name: SITE_NAME,
     alternateName: ["ቢቲዲ ትሬዲንግ", "BTD Trading"],
     url: SITE_URL,
+    description:
+      "Official website of BTD Trading PLC, a professional cleaning and facility support company in Addis Ababa, Ethiopia.",
+    inLanguage: ["en", "am"],
     publisher: {
       "@id": `${SITE_URL}/#localbusiness`,
     },
@@ -125,6 +131,7 @@ export function buildLocalBusinessSchema() {
       "Professional cleaning and facility support services in Addis Ababa, Ethiopia, including office, building, commercial, and hospital cleaning with 40+ dedicated staff and on-site shift leaders.",
     url: BUSINESS_INFO.url,
     logo: BUSINESS_INFO.logo,
+    slogan: BUSINESS_INFO.slogan,
     image: [
       `${SITE_URL}/images/work/work-01.jpg`,
       `${SITE_URL}/images/work/work-11.jpg`,
@@ -137,12 +144,35 @@ export function buildLocalBusinessSchema() {
       "@type": "PostalAddress",
       ...BUSINESS_INFO.address,
     },
-    // TODO: Add geo.latitude and geo.longitude once the office coordinates
-    // are confirmed by the business owner. Do not add unverified coordinates.
-    areaServed: {
-      "@type": "Country",
-      name: "Ethiopia",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: BUSINESS_INFO.telephone[0],
+      contactType: "customer service",
+      areaServed: "ET",
+      availableLanguage: ["English", "Amharic"],
     },
+    numberOfEmployees: {
+      "@type": "QuantitativeValue",
+      minValue: 40,
+    },
+    knowsLanguage: ["en", "am"],
+    currenciesAccepted: "ETB",
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 9.0148611,
+      longitude: 38.8074722,
+    },
+    hasMap: "https://www.google.com/maps?q=9.0148611,38.8074722",
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Addis Ababa",
+      },
+      {
+        "@type": "Country",
+        name: "Ethiopia",
+      },
+    ],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -234,10 +264,16 @@ export function buildServiceSchema({
       name: BUSINESS_INFO.name,
       url: BUSINESS_INFO.url,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Ethiopia",
-    },
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Addis Ababa",
+      },
+      {
+        "@type": "Country",
+        name: "Ethiopia",
+      },
+    ],
   };
 }
 

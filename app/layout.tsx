@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import {
@@ -22,6 +23,18 @@ const geistMono = Geist_Mono({
 
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
+const bingVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || undefined;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1016" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,8 +43,11 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "BTD Trading PLC provides professional cleaning and facility support services in Addis Ababa, Ethiopia, including office, building, commercial, and hospital cleaning.",
+    "BTD Trading PLC (ቢቲዲ ትሬዲንግ) provides professional office, building, commercial, and hospital cleaning plus floor polishing in Addis Ababa, Ethiopia.",
   keywords: [
+    "BTD Cleaning Services",
+    "BTD Trading Addis Ababa",
+    "BTD Trading PLC Ethiopia",
     "Cleaning Services Ethiopia",
     "Office Cleaning Addis Ababa",
     "Commercial Cleaning Ethiopia",
@@ -50,6 +66,7 @@ export const metadata: Metadata = {
     "የህንፃ ጽዳት",
     "ቢቲዲ ትሬዲንግ",
     "ቢቲዲ ትሬዲንግ ኃ/የተ/የግ/ማህበር",
+    "ቢቲዲ ጽዳት አገልግሎት",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -61,6 +78,17 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  appleWebApp: {
+    capable: true,
+    title: "BTD Trading PLC",
+    statusBarStyle: "default",
+  },
+  other: {
+    "geo.region": "ET-AA",
+    "geo.placename": "Addis Ababa",
+    "geo.position": "9.0148611;38.8074722",
+    ICBM: "9.0148611, 38.8074722",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -69,14 +97,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} | Professional Cleaning Services in Addis Ababa`,
     description:
-      "BTD Trading PLC provides professional cleaning and facility support services in Addis Ababa, Ethiopia, backed by 40+ dedicated staff and on-site shift leaders.",
+      "BTD Trading PLC (ቢቲዲ ትሬዲንግ) provides professional office, building, commercial, and hospital cleaning plus floor polishing in Addis Ababa, Ethiopia.",
     images: [DEFAULT_OG_IMAGE, LOGO_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} | Professional Cleaning Services in Addis Ababa`,
     description:
-      "Professional commercial, office, building, and hospital cleaning services in Addis Ababa, Ethiopia.",
+      "Professional commercial, office, building, and hospital cleaning services in Addis Ababa, Ethiopia. 40+ trained staff and on-site shift leaders.",
     images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
@@ -103,13 +131,12 @@ export const metadata: Metadata = {
       { url: "/images/logo.png" },
     ],
   },
-  ...(googleVerification
-    ? {
-        verification: {
-          google: googleVerification,
-        },
-      }
-    : {}),
+  ...((googleVerification || bingVerification) && {
+    verification: {
+      ...(googleVerification ? { google: googleVerification } : {}),
+      ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+    },
+  }),
 };
 
 export default function RootLayout({
@@ -139,6 +166,7 @@ export default function RootLayout({
             <div className="ethiopian-stripe-bottom" />
           </ThemeProvider>
         </LanguageProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   );
