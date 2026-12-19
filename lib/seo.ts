@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FAQ_ITEMS } from "./faq";
 
 export const SITE_URL = "https://www.btdtradingplc.com";
 export const SITE_NAME = "BTD Trading PLC";
@@ -156,6 +157,14 @@ export function buildLocalBusinessSchema() {
       minValue: 40,
     },
     knowsLanguage: ["en", "am"],
+    knowsAbout: [
+      "Cleaning Services in Addis Ababa",
+      "Office Cleaning Services",
+      "Building Cleanup and Floor Polishing",
+      "Commercial Facility Cleaning",
+      "Hospital and Clinic Sanitation",
+      "Facility Support Services",
+    ],
     currenciesAccepted: "ETB",
     geo: {
       "@type": "GeoCoordinates",
@@ -291,6 +300,22 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
       position: index + 1,
       name: item.name,
       item: canonicalUrl(item.path),
+    })),
+  };
+}
+
+export function buildFaqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}/#faq`,
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      name: item.questionEn,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answerEn,
+      },
     })),
   };
 }
